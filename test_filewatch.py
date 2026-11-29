@@ -1,8 +1,6 @@
 import json
-
 import filewatch
-
-
+import logging
 def make_files(folder):
     (folder / "a.txt").write_text("hello")
     (folder / "b.txt").write_text("world")
@@ -60,3 +58,22 @@ def test_baseline_roundtrip(tmp_path):
     filewatch.save_baseline(snap, baseline)
     assert filewatch.load_baseline(baseline) == snap
     assert json.loads(baseline.read_text()) == snap
+def test_permission_error_is_logged_not_raised(tmp_path, monkeypatch, caplog):
+    f = tmp_path / "a.txt"
+    f.write_text("hello")
+
+    def bad_open(*args, **kwargs):
+        raise PermissionError("denied")
+
+    monkeypatch.setattr(filewatch, "open", bad_open, raising=False)
+    with caplog.at_level(logging.WARNING):
+        assert filewatch.hash_file(f) is None
+    assert "COULD NOT READ" in caplog.text
+
+
+def test_ignored_patterns_are_skipped(tmp_path):
+    (tmp_path / "keep.txt").write_text("a")
+    (tmp_path / "junk.tmp").write_text("b")
+    snap = filewatch.build_snapshot(tmp_path, ["*.tmp"])
+    assert "keep.txt" in snap
+    assert "junk.tmp" not in snap

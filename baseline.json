@@ -1,7 +1,8 @@
 {
-  "a.txt": "db4067cec62c58bf8b2f8982071e77c082da9e00924bf3631f3b024fa54e7d7e",
-  "b.txt": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+  "a.txt": "25cd1a15cc15bef4426b540a958b9f822491b3038ff617e68c9b98b5960fa439",
   "c.txt": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
   "d.txt": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
-  "e.txt": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9"
+  "e.txt": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+  "filewatch.log.example": "7c5364e2d449088aefd31da6bad17f913dc8324039afe1985ce1bf6415a1ea98",
+  "new.txt": "0ebdc3317b75839f643387d783535adc360ca01f33c75f7c1e7373adcd675c0b"
 }

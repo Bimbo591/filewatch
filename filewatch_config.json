@@ -1,0 +1,4 @@
+{
+  "interval": 5,
+  "ignore": ["*.tmp", "*.swp", ".git", "__pycache__", "filewatch.log", "baseline.json"]
+}

@@ -44,3 +44,51 @@ python -m pytest
 - Subfolders are included.
 - Added and deleted files are found by comparing the file paths.
 - Modified files are found by comparing the hashes.
+## Continuous Monitoring (Week 3)
+
+The `watch` command re-checks the folder every N seconds, logs every change to `filewatch.log`, and shows a coloured alert in the terminal.
+
+### Usage
+
+```
+python filewatch.py baseline test_folder
+python filewatch.py watch test_folder --interval 3
+```
+
+Press Ctrl+C to stop the monitor cleanly.
+
+### Configuration
+
+Settings live in `filewatch_config.json`:
+
+```json
+{
+  "interval": 5,
+  "ignore": ["*.tmp", "*.swp", ".git", "__pycache__", "filewatch.log", "baseline.json"]
+}
+```
+
+- `interval`: seconds between checks (can be overridden with `--interval`).
+- `ignore`: file or folder patterns that never trigger alerts. A pattern matches a full path or any single file or folder name in it.
+
+### Alerts
+
+- Red: MODIFIED
+- Green: ADDED
+- Yellow: DELETED
+
+### Logging
+
+Every change is written to `filewatch.log` with a timestamp:
+
+```
+2026-11-29 14:02:11 | INFO | MODIFIED a.txt
+```
+
+### Error handling
+
+Permission errors and files that disappear during a scan are logged as warnings and the monitor keeps running.
+
+### Legal and ethical note
+
+Only monitor folders you own or have written permission to monitor.
