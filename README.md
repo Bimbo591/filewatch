@@ -92,3 +92,43 @@ Permission errors and files that disappear during a scan are logged as warnings 
 ### Legal and ethical note
 
 Only monitor folders you own or have written permission to monitor.
+## Dashboard and Reports
+
+Install the extra tools:
+
+```
+pip install streamlit pandas
+```
+
+Start the dashboard:
+
+```
+python -m streamlit run dashboard.py
+```
+
+The dashboard shows the latest changes, counts by type (added, modified, deleted) and a timeline chart. Click **Generate integrity report** to create `integrity_report.md`, or run `python report.py`.
+
+## Limitations
+
+FileWatch is a small learning tool. It has real weaknesses:
+
+1. **An attacker can edit the baseline too.** If they change a file and then update `baseline.json` to match, FileWatch sees nothing wrong.
+   *How to reduce it:* sign the baseline with an HMAC, keep a copy on read-only or offline storage, and restrict who can write to it.
+
+2. **It only checks every N seconds.** A file changed and then changed back between two checks goes unnoticed.
+   *How to reduce it:* use a shorter interval, or use the `watchdog` library to react to file events instantly.
+
+3. **It shows that a file changed, not who changed it or why.**
+   *How to reduce it:* combine it with operating system audit logs and user access controls.
+
+4. **The log file can be edited or deleted.** An attacker could erase the evidence.
+   *How to reduce it:* send logs to a separate, protected machine or a log service.
+
+## Ethical and Legal Note
+
+Scanning or attacking systems you do not own or do not have written permission to test is illegal. This tool only monitors my own test folder.## Screenshots
+
+![Alerts](screenshots/alerts.png)
+![Dashboard](screenshots/dashboard.png)
+![Report](screenshots/report.png)
+![Report](screenshots/report IIs.png)
